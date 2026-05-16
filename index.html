@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportsWear - Tienda Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/stk4.png">
+</head>
+
+<!-- ICONO CARRITO -->
+<div class="carrito-icono" onclick="toggleCarrito()">
+    🛒 <span id="contador">0</span>
+</div>
+
+<!-- PANEL CARRITO -->
+<div id="carrito" class="carrito">
+    <h2>Carrito</h2>
+    <ul id="lista-carrito"></ul>
+    <p>Total: $<span id="total">0</span></p>
+    <button onclick="vaciarCarrito()">Vaciar carrito</button>
+</div>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>SportsWear</h1>
+    </header>
+
+    <!-- NAV -->
+    <nav>
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- CARRUSEL -->
+    <section class="carousel">
+        <img src="img/llavero.jpg" class="active" alt="Llavero">
+        <img src="img/pines.jpg" alt="Pines">
+        <img src="img/stickers.jpg" alt="Stickers">
+    </section>
+
+    <!-- CONOCENOS -->
+    <section class="conocenos">
+        <h2>Conócenos</h2>
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipiscing elit mus feugiat, donec justo dictumst natoque duis
+            accumsan quam faucibus curabitur laoreet, pellentesque platea proin ullamcorper ultrices vehicula turpis
+            ridiculus. Imperdiet praesent urna nulla ultricies egestas varius lectus sapien posuere, lacus montes
+            iaculis elementum sagittis pulvinar est interdum.
+        </p>
+        <img src="img/Playerita.jpg" alt="Logo Metalixx">
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos">
+
+        <!-- LLAVEROS -->
+        <div class="categoria">
+            <h2>D E P O R T I V O</h2>
+            <div class="productos-container">
+                <div class="producto">
+                    <img src="img/llaveron.png" alt="Llavero">
+                    <h3>Playera</h3>
+                    <p>$120</p>
+                    <button onclick="agregarCarrito('Playera 1', 120)">Agregar</button>
+                </div>
+
+                <div class="producto">
+                    <img src="img/llaveron2.png" alt="Llavero">
+                    <h3>Playera</h3>
+                    <p>$150</p>
+                    <button onclick="agregarCarrito('Playera 2', 150)">Agregar</button>
+                </div>
+
+                <div class="producto">
+                    <img src="img/llaveron3.png" alt="Llavero">
+                    <h3>Playera</h3>
+                    <p>$200</p>
+                    <button onclick="agregarCarrito('Playera 3', 200)">Agregar</button>
+                </div>
+
+                <div class="producto">
+                    <img src="img/llaveron4.png" alt="Llavero">
+                    <h3>Playera</h3>
+                    <p>$90</p>
+                    <button onclick="agregarCarrito('Playera 4', 90)">Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAMISAS -->
+        <div class="categoria">
+            <h2>C A M I S A S</h2>
+            <div class="productos-container">
+                <div class="producto"><img src="img/camisonF.png" alt=""></div>
+                <div class="producto"><img src="img/camison1.png" alt=""></div>
+                <div class="producto"><img src="img/camison2.png" alt=""></div>
+                <div class="producto"><img src="img/camison3.png" alt=""></div>
+            </div>
+        </div>
+
+        <!-- PINES -->
+        <div class="categoria">
+            <h2>P R E F E R I D O S</h2>
+            <div class="productos-container">
+                <div class="producto"><img src="img/pin1.png" alt=""></div>
+                <div class="producto"><img src="img/pin2.png" alt=""></div>
+                <div class="producto"><img src="img/pin3.png" alt=""></div>
+                <div class="producto"><img src="img/pin4.png" alt=""></div>
+            </div>
+        </div>
+
+        <!-- STICKERS -->
+        <div class="categoria">
+            <h2>F A V O R I T O S</h2>
+            <div class="productos-container">
+                <div class="producto"><img src="img/stk1.png" alt=""></div>
+                <div class="producto"><img src="img/stk2.png" alt=""></div>
+                <div class="producto"><img src="img/stk3.png" alt=""></div>
+                <div class="producto"><img src="img/stk4.png" alt=""></div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contactanos">
+        <h2>Contáctanos</h2>
+        <p>
+            Escríbenos para sugerir nuevos productos o diseños.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 SportsWear</p>
+    </footer>
+
+    <!-- JS CARRUSEL -->
+    <script>
+        let index = 0;
+        const slides = document.querySelectorAll('.carousel img');
+
+        function showSlide() {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        setInterval(() => {
+            index = (index + 1) % slides.length;
+            showSlide();
+        }, 3000);
+    </script>
+
+    <script>
+        let carrito = [];
+
+        function agregarCarrito(nombre, precio) {
+            carrito.push({ nombre, precio });
+            actualizarCarrito();
+        }
+
+        function actualizarCarrito() {
+            const lista = document.getElementById("lista-carrito");
+            const total = document.getElementById("total");
+            const contador = document.getElementById("contador");
+
+            lista.innerHTML = "";
+            let suma = 0;
+
+            carrito.forEach((item, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+            ${item.nombre} - $${item.precio}
+            <button onclick="eliminarItem(${index})">X</button>
+        `;
+                lista.appendChild(li);
+                suma += item.precio;
+            });
+
+            total.textContent = suma;
+            contador.textContent = carrito.length;
+        }
+
+        function eliminarItem(index) {
+            carrito.splice(index, 1);
+            actualizarCarrito();
+        }
+
+        function vaciarCarrito() {
+            carrito = [];
+            actualizarCarrito();
+        }
+
+        function toggleCarrito() {
+            document.getElementById("carrito").classList.toggle("active");
+        }
+    </script>
+
+</body>
+
+</html>
