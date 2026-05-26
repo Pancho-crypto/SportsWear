@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SportsWear - Tienda Online</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/stk4.png">
+</head>
+
+<body>
+
+    <!-- ICONO CARRITO -->
+    <div class="carrito-icono" onclick="toggleCarrito()">
+        🛒 <span id="contador">0</span>
+    </div>
+
+    <!-- PANEL CARRITO -->
+    <div id="carrito" class="carrito">
+
+        <h2>Carrito</h2>
+
+        <ul id="lista-carrito"></ul>
+
+        <p>Total: $<span id="total">0</span></p>
+
+        <button onclick="vaciarCarrito()">
+            Vaciar carrito
+        </button>
+
+        <button onclick="guardarPedido()">
+            Comprar
+        </button>
+
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <h1>SportsWear</h1>
+    </header>
+
+    <!-- NAV -->
+    <nav>
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- CARRUSEL -->
+    <section class="carousel">
+
+        <img src="img/llavero.jpg" class="active" alt="">
+        <img src="img/pines.jpg" alt="">
+        <img src="img/stickers.jpg" alt="">
+
+    </section>
+
+    <!-- CONOCENOS -->
+    <section class="conocenos">
+
+        <h2>Conócenos</h2>
+
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        </p>
+
+        <img src="img/Playerita.jpg" alt="">
+
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos">
+
+        <!-- PRODUCTOS -->
+        <div class="categoria">
+
+            <h2>D E P O R T I V O</h2>
+
+            <div class="productos-container">
+
+                <div class="producto">
+
+                    <img src="img/llaveron.png" alt="">
+
+                    <h3>Playera 1</h3>
+
+                    <p>$120</p>
+
+                    <button onclick="agregarCarrito('Playera 1',120)">
+                        Agregar
+                    </button>
+
+                </div>
+
+                <div class="producto">
+
+                    <img src="img/llaveron2.png" alt="">
+
+                    <h3>Playera 2</h3>
+
+                    <p>$150</p>
+
+                    <button onclick="agregarCarrito('Playera 2',150)">
+                        Agregar
+                    </button>
+
+                </div>
+
+                <div class="producto">
+
+                    <img src="img/llaveron3.png" alt="">
+
+                    <h3>Playera 3</h3>
+
+                    <p>$200</p>
+
+                    <button onclick="agregarCarrito('Playera 3',200)">
+                        Agregar
+                    </button>
+
+                </div>
+
+                <div class="producto">
+
+                    <img src="img/llaveron4.png" alt="">
+
+                    <h3>Playera 4</h3>
+
+                    <p>$90</p>
+
+                    <button onclick="agregarCarrito('Playera 4',90)">
+                        Agregar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contactanos">
+
+        <h2>Contáctanos</h2>
+
+        <p>
+            Escríbenos para sugerir nuevos productos.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 SportsWear</p>
+    </footer>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
